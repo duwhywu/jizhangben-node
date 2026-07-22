@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>记账本</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <style>
+        .accounts-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .accounts-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .accounts-header h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .accounts-header p {
+            color: #666;
+            font-size: 16px;
+        }
+        .account-card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            min-width: 500px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .account-card:hover {
+            cursor: pointer;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        .account-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .account-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        .account-type {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .type-income {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        .type-expense {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+        .account-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .account-detail {
+            display: flex;
+            align-items: center;
+        }
+        .detail-label {
+            font-weight: bold;
+            color: #555;
+            margin-right: 8px;
+            min-width: 60px;
+        }
+        .detail-value {
+            color: #333;
+        }
+        .account-amount {
+            font-size: 24px;
+            font-weight: bold;
+            /* margin-top: 15px; */
+            text-align: right;
+        }
+        .amount-income {
+            color: #2e7d32;
+        }
+        .amount-expense {
+            color: #c62828;
+        }
+        .account-remark {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            font-style: italic;
+            color: #666;
+        }
+        .no-accounts {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="accounts-container">
+        <div class="accounts-header">
+            <h1>记账本</h1>
+            <p>共 <%= accounts.length %> 条记录</p>
+            <a href="/accounts/create">添加记录</a>
+        </div>
+        
+        <% if (accounts.length === 0) { %>
+            <div class="no-accounts">
+                <p>暂无记录，快去添加第一条吧！</p>
+                <a href="/accounts/create">添加记录</a>
+            </div>
+        <% } else { %>
+            <% accounts.forEach((account) => { %>
+                <div class="account-card">
+                    <div class="account-header">
+                        <div class="account-title"><%= account.title %></div>
+                        <div class="account-type <%= account.type === 1 ? 'type-income' : 'type-expense' %>">
+                            <%= account.type === 1 ? '收入' : '支出' %> 
+                        </div>
+                    </div>
+                    
+                    <div class="account-details">
+                        <div class="account-detail">
+                            <span class="detail-label">时间：</span>
+                            <span class="detail-value"><%= moment(account.time).format('YYYY-MM-DD') %></span>
+                        </div>
+                        <div class="account-detail">
+                            <span class="detail-label">金额：</span>
+                            <span class="detail-value account-amount <%= account.type === 1 ? 'amount-income' : 'amount-expense' %>">
+                                <%= account.type === 1 ? '收入' : '支出' %><%= account.amount %> 元
+                            </span>
+                        </div>
+                        <div class="account-delete">
+                            <a href="/accounts/<%= account.id %>">
+                                <span class="delete-label">删除</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <% if (account.remark) { %>
+                        <div class="account-remark">
+                            备注：<%= account.remark %>
+                        </div>
+                    <% } %>
+                </div>
+            <% }) %>
+        <% } %>
+    </div>
+</body>
+</html>

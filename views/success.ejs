@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>操作成功</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <style>
+      .success-container {
+        max-width: 500px;
+        margin: 50px auto;
+        padding: 30px;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+      .success-icon {
+        font-size: 64px;
+        color: #4caf50;
+        margin-bottom: 20px;
+      }
+      .success-message {
+        font-size: 24px;
+        color: #333;
+        margin-bottom: 10px;
+      }
+      .success-detail {
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 30px;
+      }
+      .back-button {
+        display: inline-block;
+        padding: 12px 24px;
+        background-color: #00b7ff;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+        font-size: 16px;
+        transition: background-color 0.3s;
+      }
+      .back-button:hover {
+        background-color: #009de0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="success-container">
+      <div class="success-icon">✓</div>
+      <div class="success-message"><%= msg %></div>
+      <div class="success-detail">记录已成功添加到记账本。</div>
+      <div style="margin-top: 20px;">
+        <a href="<%= url %>" class="back-button">返回记录列表</a>
+        <% if(locals.url2) { %>
+          <a href="<%= url2 %>" class="back-button" style="margin-left: 10px; background-color: #4CAF50;">继续添加</a>
+        <% } %>
+      </div>   
+    </div>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "posts": [
+    {
+      "title": "Lowdb",
+      "body": "Lowdb 是一个基于 JSON 文件的数据库"
+    },
+    {
+      "title": "Lowdb",
+      "body": "Lowdb 是一个基于 JSON 文件的数据库"
+    },
+    {
+      "title": "Lowdb",
+      "body": "Lowdb 是一个基于 JSON 文件的数据库"
+    }
+  ],
+  "users": []
+}
